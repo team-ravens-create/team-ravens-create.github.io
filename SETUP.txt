@@ -1,0 +1,13 @@
+TEAM RAVENS PUBLIC FEEDBACK BOARD SETUP
+
+1. Create a project at https://console.firebase.google.com/.
+2. Register a Web app under Project settings > Your apps and copy firebaseConfig.
+3. In index.html, replace the four REPLACE_ME values in firebaseConfig with your actual Firebase config values. If your console config includes other fields, you may include them too.
+4. Under Build > Authentication > Sign-in method, enable Anonymous.
+5. Under Build > Firestore Database, create a database in production mode. In Firestore > Rules, paste firestore.rules and click Publish. Never use open/test-mode rules on a public site.
+6. Upload index.html to team-ravens-create.github.io and enable GitHub Pages (main branch / root).
+7. Test a submission. In Firestore > Data, open pendingIdeas. Submissions are private from website visitors.
+8. To approve a submission, manually create a document in publishedIdeas with fields name (string), category (string), message (string), and createdAt (timestamp). Copy only the content you approve; remove private details. Public posts then appear automatically. You can delete the pending item after approval.
+9. To remove a published post, delete it from publishedIdeas in Firebase Console.
+
+IMPORTANT: This is a public-submission MVP, not a spam-proof production system. Anonymous auth does not stop determined abuse. Monitor usage and set billing/budget alerts; consider App Check, rate limiting, and server-side moderation for a larger audience. No submissions can be received until Firebase is configured. Do not publish Stanford's medical details without his permission.
